@@ -1,0 +1,55 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ── Node / frontend ───────────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── ML artifacts ──────────────────────────────────────────────────────────────
+# Trained models are reproducible from the training script and the dataset.
+*.joblib
+*.pkl
+*.h5
+
+# ── Databases / local runtime data ───────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ── Editors / OS ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Temporary test artefacts ──────────────────────────────────────────────────
+sentinel_test.txt
+sentinel_mismatch.jpg
+sentinel_yara_test.txt
+
+# ── Sentinel runtime data ─────────────────────────────────────────────────────
+backend/data/quarantine/

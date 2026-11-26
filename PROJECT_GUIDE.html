@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Project Guide</title>
+<meta name="description" content="How Sentinel works end to end: agent, detectors, scoring, ML model, backend, dashboard, metrics and interview answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,640&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#efebe0;--sheet:#f7f4ec;--stripe:#e5e0d2;--ink:#161513;--ink2:#3d3a33;--mute:#756f5e;--rule:#ccc5b2;
+  --signal:#d4331e;--high:#d26c16;--mod:#b08a12;--safe:#2c6e46;--pen:#1e4ccc;--brass:#a87c2c;
+  --serif:"Fraunces",Georgia,serif;--mono:"IBM Plex Mono",Consolas,monospace;--sans:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13120f;--sheet:#1b1a16;--stripe:#23211c;--ink:#ece6d6;--ink2:#c6bfad;--mute:#8e8775;--rule:#3c3930;
+  --signal:#f25c42;--high:#ec8e3e;--mod:#d8b43e;--safe:#68b47e;--pen:#7ea4ff;--brass:#d6aa54;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#13120f;--sheet:#1b1a16;--stripe:#23211c;--ink:#ece6d6;--ink2:#c6bfad;--mute:#8e8775;--rule:#3c3930;
+  --signal:#f25c42;--high:#ec8e3e;--mod:#d8b43e;--safe:#68b47e;--pen:#7ea4ff;--brass:#d6aa54;color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+code,kbd,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--stripe);padding:.08em .35em;border-radius:3px}
+.label{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h1,h2,h3{font-family:var(--serif);font-weight:560;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin:6px 0 14px}
+h3{font-size:22px;margin:28px 0 10px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.brand{font:640 24px/1 var(--serif);letter-spacing:-.03em;text-decoration:none}
+.brand b{color:var(--signal)}
+.btn{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:9px 12px;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--ink)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:560;letter-spacing:-.035em;line-height:.95;max-width:14ch}
+.hero p.lede{font-size:19px;color:var(--ink2);max-width:62ch;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:34px}
+.stats div{padding:16px 18px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0}
+.stats strong{display:block;font:500 40px/1 var(--serif);letter-spacing:-.03em}
+.stats span{font-size:13px;color:var(--ink2)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div{border-top:1px solid var(--rule)}}
+/* toc */
+.toc{position:sticky;top:76px;align-self:start;padding-top:36px;max-height:calc(100vh - 90px);overflow:auto}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:10px;padding:5px 0;text-decoration:none;color:var(--mute);font-size:14.5px;border-left:2px solid transparent;padding-left:10px}
+.toc a::before{content:counter(t,decimal-leading-zero);font:500 11px/2 var(--mono);color:var(--rule)}
+.toc a:hover,.toc a.on{color:var(--ink);border-left-color:var(--signal)}
+/* sections */
+section{padding:44px 0 20px;border-bottom:1px solid var(--rule);scroll-margin-top:60px}
+.kicker{font-size:17px;color:var(--ink2);max-width:70ch}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:20px 22px;margin:16px 0}
+.marks{position:relative}
+.marks::before,.marks::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--ink);opacity:.5}
+.marks::before{top:-1px;left:-1px;border-top:1.5px solid;border-left:1.5px solid}
+.marks::after{bottom:-1px;right:-1px;border-bottom:1.5px solid;border-right:1.5px solid}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--sheet);border:1px solid var(--rule);padding:16px 18px}
+.card h4{font:600 15px/1.3 var(--sans);margin:0 0 6px}
+.card p{font-size:14.5px;color:var(--ink2);margin:0}
+/* tables */
+.tbl{overflow-x:auto;margin:14px 0 18px;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-align:left;padding:9px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+tr.em td{background:color-mix(in srgb,var(--safe) 10%,transparent);font-weight:600}
+.pts{font-family:var(--mono);color:var(--signal);font-weight:600;white-space:nowrap}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink);margin:14px 0}
+.levels div{padding:12px 14px;border-left:1px solid var(--rule)}
+.levels div:first-child{border-left:0}
+.levels b{display:block;font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.levels span{font:500 24px/1.2 var(--serif)}
+.levels small{display:block;color:var(--ink2);font-size:13px}
+@media(max-width:700px){.levels{grid-template-columns:1fr 1fr}}
+/* pipeline */
+.flow{list-style:none;padding:0;margin:18px 0;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px dotted var(--rule)}
+.flow li::before{content:counter(f);font:560 30px/1 var(--serif);color:var(--signal)}
+.flow b{display:block}
+.flow p{margin:2px 0 0;color:var(--ink2);font-size:15px}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--ink);margin-top:18px}
+.tabs button{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:12px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--signal)}
+.panel{display:none;padding-top:8px}
+.panel.on{display:block;animation:rise .5s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule);margin:14px 0;background:var(--sheet)}
+.meta div{padding:12px 14px;border-left:1px solid var(--rule)}
+.meta div:first-child{border-left:0}
+.meta p{margin:4px 0 0;font-size:14px}
+@media(max-width:800px){.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(3){border-left:0}}
+.note{border-left:3px solid var(--brass);background:var(--sheet);padding:12px 16px;margin:14px 0;font-size:15px}
+.warn{border-left:3px solid var(--signal)}
+/* qa */
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:14px 30px 14px 0;font:560 18px/1.3 var(--serif);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 22px/1 var(--mono);color:var(--mute)}
+details[open] summary::after{content:"–"}
+details>div{padding:0 0 16px;color:var(--ink2);max-width:80ch}
+/* diagram */
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:var(--sans)}
+.diagram .t{font:600 15px var(--sans);fill:var(--ink)}
+.diagram .s{font:12px var(--sans);fill:var(--ink2)}
+.diagram .m{font:500 10.5px var(--mono);fill:var(--mute);letter-spacing:.08em}
+.diagram .box{fill:var(--sheet);stroke:var(--ink);stroke-width:1.2}
+.diagram .ext{fill:var(--stripe);stroke:var(--rule);stroke-width:1;stroke-dasharray:4 3}
+.diagram .ln{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.diagram .hot{stroke:var(--signal);stroke-width:1.6;fill:none}
+.diagram .hd{fill:var(--ink)}
+.diagram .hh{fill:var(--signal)}
+footer{padding:30px 0 50px;color:var(--mute);font:500 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media print{.bar,.toc{display:none}.layout{display:block}.panel{display:block!important}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top">Sentinel<b>.</b></a>
+  <span class="label" style="display:none" id="crumb"></span>
+  <button class="btn" id="theme" type="button">Night</button>
+</div></div>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <p class="label">Project guide · presentation &amp; interview reference</p>
+    <h1>An endpoint security monitor that explains itself.</h1>
+    <p class="lede">Sentinel is a Windows agent, a FastAPI backend and a React dashboard. It watches downloads, copied and visited links,
+      running programs, network connections and ransomware tripwires. It scores every finding with named, weighted evidence, opens a
+      case for anything suspicious, alerts you on the desktop, and lets you respond: quarantine, block, freeze or end a program.</p>
+    <div class="stats">
+      <div><strong>5</strong><span>detectors: files, links, programs, network, ransomware</span></div>
+      <div><strong>99.7%</strong><span>precision of links engine (rules + ML) on a held-out test set</span></div>
+      <div><strong>0 / 443</strong><span>normal programs falsely flagged on the dev machine</span></div>
+      <div><strong>214</strong><span>automated backend tests, all passing</span></div>
+    </div>
+  </header>
+</div>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Contents">
+  <p class="label">Contents</p>
+  <ol>
+    <li><a href="#overview">The idea</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#workflow">End-to-end workflow</a></li>
+    <li><a href="#scoring">Scoring engine</a></li>
+    <li><a href="#detectors">The five detectors</a></li>
+    <li><a href="#ml">Machine-learning model</a></li>
+    <li><a href="#response">Response actions</a></li>
+    <li><a href="#agent">The agent</a></li>
+    <li><a href="#backend">The backend</a></li>
+    <li><a href="#frontend">The dashboard</a></li>
+    <li><a href="#metrics">Metrics &amp; testing</a></li>
+    <li><a href="#stack">Tech stack</a></li>
+    <li><a href="#limits">Limits &amp; future work</a></li>
+    <li><a href="#demo">Demo script</a></li>
+    <li><a href="#qa">Interview Q&amp;A</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- 1 ─────────────────────────────────────────── -->
+<section id="overview">
+  <p class="label">01 · The idea</p>
+  <h2>Detect, explain, respond</h2>
+  <p class="kicker">Most antivirus tools give a verdict and a name. Sentinel's goal is that a non-expert can read <em>why</em> something is dangerous
+    and <em>what to do</em>, and that every score can be traced back to the evidence behind it.</p>
+  <div class="grid3">
+    <div class="card"><h4>1 · Detect</h4><p>An agent on the PC collects events in real time (new files, copied or visited links, new processes, outbound connections, decoy tampering) and sends anything worth checking to the backend.</p></div>
+    <div class="card"><h4>2 · Explain</h4><p>Each detector produces <b>signals</b>: an observation, its points and a plain sentence. A shared ledger turns them into a 0–100 score and a level. The dashboard shows the full breakdown.</p></div>
+    <div class="card"><h4>3 · Respond</h4><p>A case is opened, a live alert reaches the dashboard and the desktop, and the user can quarantine, block, freeze, end the program, or trust it. Almost everything is undoable.</p></div>
+  </div>
+  <div class="note">The theme ("wanted notices", "the marshal") is presentation only. Under it every label is plain: a <b>notice</b> is an incident, <b>captured</b> means resolved, <b>pardoned</b> means false positive, <b>jail</b> is the response page.</div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────── -->
+<section id="architecture">
+  <p class="label">02 · Architecture</p>
+  <h2>Three parts, one machine</h2>
+  <p class="kicker">The agent and backend run on the same Windows PC (the backend can act on the machine directly: quarantine, freeze, firewall). The dashboard is a web app in the browser.</p>
+  <div class="sheet marks" style="padding:14px">
+  <svg class="diagram" viewBox="0 0 980 520" role="img" aria-label="Architecture: agent sends events to the FastAPI backend, which stores incidents in the database and pushes alerts to the dashboard over Socket.IO">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="hd"/></marker>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="hh"/></marker>
+    </defs>
+    <!-- PC frame -->
+    <rect x="10" y="10" width="960" height="500" fill="none" stroke="var(--rule)" stroke-dasharray="6 5"/>
+    <text x="24" y="32" class="m">THIS WINDOWS PC</text>
+    <!-- Agent -->
+    <rect x="30" y="60" width="270" height="400" class="box"/>
+    <text x="48" y="88" class="t">Agent (Python)</text>
+    <text x="48" y="106" class="m">agent/sentinel_agent.py</text>
+    <g class="s">
+      <text x="48" y="140">• File watcher: Downloads, Desktop</text>
+      <text x="48" y="164">• Clipboard: copied links (0.8 s)</text>
+      <text x="48" y="188">• Browser history: visited sites (4 s)</text>
+      <text x="48" y="212">• Process events: WMI / kernel trace</text>
+      <text x="48" y="236">• Network: connections + beacons (5 s)</text>
+      <text x="48" y="260">• Ransomware tripwire: decoys</text>
+      <text x="48" y="296">Pre-filters locally with the same</text>
+      <text x="48" y="314">rules the backend uses, then sends</text>
+      <text x="48" y="332">only suspicious events.</text>
+      <text x="48" y="372">• Desktop popup (Tk) on high /</text>
+      <text x="48" y="390">  critical findings</text>
+      <text x="48" y="414">• Freezes ransomware instantly</text>
+    </g>
+    <!-- Backend -->
+    <rect x="370" y="60" width="290" height="400" class="box"/>
+    <text x="388" y="88" class="t">Backend (FastAPI)</text>
+    <text x="388" y="106" class="m">backend/app · uvicorn :8000</text>
+    <g class="s">
+      <text x="388" y="140">• /scan/file · /url · /process</text>
+      <text x="388" y="158">  /network · /tripwire</text>
+      <text x="388" y="182">• Detectors → signal ledger → score</text>
+      <text x="388" y="206">• Explainer: what / why / what to do</text>
+      <text x="388" y="230">• Incident store: dedupe, trust list</text>
+      <text x="388" y="254">• Response: quarantine, block,</text>
+      <text x="388" y="272">  freeze, end process, undo</text>
+      <text x="388" y="296">• Auth: JWT (users) + agent API key</text>
+      <text x="388" y="320">• /monitor: processes, network map</text>
+      <text x="388" y="344">• Socket.IO: live alerts</text>
+      <text x="388" y="368">• URL ML model (scikit-learn)</text>
+      <text x="388" y="392">• YARA, pefile, Authenticode</text>
+    </g>
+    <!-- Dashboard -->
+    <rect x="730" y="60" width="220" height="190" class="box"/>
+    <text x="748" y="88" class="t">Dashboard</text>
+    <text x="748" y="106" class="m">React · Vite :5173</text>
+    <g class="s">
+      <text x="748" y="140">• Overview, Wanted board</text>
+      <text x="748" y="160">• Scan file, Check link</text>
+      <text x="748" y="180">• Programs, Network map</text>
+      <text x="748" y="200">• Jail (responses), Method</text>
+      <text x="748" y="220">• Case file drawer</text>
+    </g>
+    <!-- DB -->
+    <rect x="730" y="290" width="220" height="80" class="box"/>
+    <text x="748" y="318" class="t">Database</text>
+    <text x="748" y="338" class="s">PostgreSQL (SQLite for tests)</text>
+    <text x="748" y="356" class="s">users · incidents · trust · actions</text>
+    <rect x="730" y="390" width="220" height="70" class="box"/>
+    <text x="748" y="418" class="t">Redis (optional)</text>
+    <text x="748" y="438" class="s">cache + alert pub/sub</text>
+    <!-- externals -->
+    <rect x="370" y="470" width="290" height="32" class="ext"/>
+    <text x="384" y="491" class="s">Outside: VirusTotal (hash only) · Safe Browsing · WHOIS · DNS · Groq AI (optional)</text>
+    <!-- arrows -->
+    <path d="M300 180 H370" class="hot" marker-end="url(#ah)"/>
+    <text x="306" y="172" class="m">HTTP + X-Agent-Key</text>
+    <path d="M660 140 H730" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+    <text x="664" y="132" class="m">REST + JWT</text>
+    <path d="M660 210 C700 210 700 230 730 230" class="hot" marker-end="url(#ah)"/>
+    <text x="668" y="246" class="m">Socket.IO</text>
+    <path d="M660 330 H730" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+    <path d="M660 425 H730" class="ln" marker-end="url(#a)"/>
+    <path d="M515 460 V470" class="ln"/>
+  </svg>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>Why the agent pre-filters</h4><p>The agent imports the backend's own analysis modules, so it can judge a process or connection locally and send only events scoring 25 or more. Hundreds of normal processes never touch the network.</p></div>
+    <div class="card"><h4>Why one machine</h4><p>Response actions (quarantine, freeze, firewall rule) must act on the PC where the threat is. Running the backend locally makes that direct and keeps findings on the computer.</p></div>
+    <div class="card"><h4>Two kinds of caller</h4><p>The agent authenticates with a shared <code>X-Agent-Key</code> (host-level cases, owner = none). Dashboard users sign in with a JWT, and their own scans are owned by them.</p></div>
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────── -->
+<section id="workflow">
+  <p class="label">03 · End-to-end workflow</p>
+  <h2>From an event to a decision</h2>
+  <p class="kicker">Example: you download <code>invoice_march.pdf.exe</code>. This is the exact path it takes.</p>
+  <ol class="flow">
+    <li><div><b>Event captured</b><p>The watchdog file watcher sees a new file in Downloads. It skips temporary downloads (<code>.crdownload</code>, <code>.part</code>), Sentinel's own decoys, and debounces repeats for 10 s, then waits 1 s for the write to finish.</p></div></li>
+    <li><div><b>Sent to the backend</b><p>The agent uploads the file to <code>POST /scan/file</code> with its real path (<code>source_path</code>) and the agent key. Only the agent may supply a path; dashboard uploads never can.</p></div></li>
+    <li><div><b>Analysed</b><p>SHA-256 and entropy, local bad-hash list and EICAR, VirusTotal lookup by hash, file-type and extension checks, YARA rules, string and script analysis, Office/PDF analysis, PE (program) analysis with pefile, Authenticode signature check.</p></div></li>
+    <li><div><b>Scored</b><p>Every finding becomes a signal, e.g. <i>double extension</i> <span class="pts">+30</span>. The ledger caps each category, applies floors and mitigations, and returns a 0–100 score and a level.</p></div></li>
+    <li><div><b>Explained</b><p>The explainer builds <i>what happened</i>, <i>why it matters</i> and <i>what to do</i> from the signals, with no AI needed. An optional AI report (Groq) adds a narrative for high and critical cases.</p></div></li>
+    <li><div><b>Filed (or folded in)</b><p>The incident store checks the trust list (a trusted item is closed automatically and never alerts), then deduplicates against the same item within 60 minutes: highest score wins and an occurrence counter goes up.</p></div></li>
+    <li><div><b>Alerted</b><p>The new case is published over Redis pub/sub to Socket.IO, so the dashboard shows it instantly. For high or critical, the agent also opens the desktop popup.</p></div></li>
+    <li><div><b>Responded</b><p>In the case file the user picks an action: <b>Quarantine file</b> (moved to an encoded vault, restorable), <b>Pardon and trust</b>, or mark it captured. Every action is logged on the case.</p></div></li>
+  </ol>
+</section>
+
+<!-- 4 ─────────────────────────────────────────── -->
+<section id="scoring">
+  <p class="label">04 · Scoring engine</p>
+  <h2>The signal ledger</h2>
+  <p class="kicker">One shared module (<code>services/scoring.py</code>) scores every detector the same way, which makes results comparable and explainable.</p>
+  <div class="grid2">
+    <div class="sheet" style="margin:0">
+      <p class="label">How a score is built</p>
+      <ol style="margin:8px 0 0;padding-left:20px">
+        <li><b>Signals</b>: each has an id, a category, points and a sentence. Info signals carry 0 points and only explain.</li>
+        <li><b>Category caps</b>: points are summed per category and capped, so one noisy detector can't decide alone (e.g. file <i>entropy</i> max 15).</li>
+        <li><b>Mitigation (scale)</b>: a verified publisher signature multiplies suspicious-code categories by 0.25; a major trusted site scales URL heuristics by 0.3.</li>
+        <li><b>Floors</b>: hard evidence sets a minimum, e.g. a known-bad hash = 100, Safe Browsing listing ≥ 70, encrypted ransomware decoy ≥ 85.</li>
+        <li><b>Total</b> = min(100, max(sum of capped categories, floor)).</li>
+      </ol>
+    </div>
+    <div class="sheet" style="margin:0">
+      <p class="label">Worked example: a link</p>
+      <div class="tbl" style="margin:8px 0 0">
+      <table>
+        <tr><th>Signal</th><th>Category</th><th class="n">Points</th></tr>
+        <tr><td>Brand name in an unrelated domain (paypal)</td><td>brand</td><td class="n pts">+32</td></tr>
+        <tr><td>ML model 93% confident it's malicious</td><td>ml</td><td class="n pts">+30</td></tr>
+        <tr><td>Uses the .xyz extension (often throwaway)</td><td>structure</td><td class="n pts">+5</td></tr>
+        <tr><td>Domain registered 5 days ago</td><td>age</td><td class="n pts">+15</td></tr>
+        <tr><td><b>Total → critical</b></td><td></td><td class="n pts">82</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <h3>Levels</h3>
+  <div class="levels">
+    <div><b style="color:var(--safe)">Low</b><span>0 – 24</span><small>Recorded for history only</small></div>
+    <div><b style="color:var(--mod)">Moderate</b><span>25 – 54</span><small>Suspicious; shown on the board</small></div>
+    <div><b style="color:var(--high)">High</b><span>55 – 79</span><small>Desktop alert + AI report</small></div>
+    <div><b style="color:var(--signal)">Critical</b><span>80 – 100</span><small>Desktop alert + AI report</small></div>
+  </div>
+  <p>The thresholds are fixed in <code>LEVELS = ((80, critical), (55, high), (25, moderate), (0, low))</code>. Weights are project heuristics, tuned and checked against the measurements in section 11, not universal standards.</p>
+</section>
+
+<!-- 5 ─────────────────────────────────────────── -->
+<section id="detectors">
+  <p class="label">05 · The five detectors</p>
+  <h2>What each one looks at</h2>
+  <p class="kicker">Pick a detector. Each tab shows how events are collected, every check with its points, the category caps, and what was measured.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="t-file">1 · Files</button>
+    <button role="tab" aria-selected="false" data-tab="t-url">2 · Links</button>
+    <button role="tab" aria-selected="false" data-tab="t-proc">3 · Programs</button>
+    <button role="tab" aria-selected="false" data-tab="t-net">4 · Network</button>
+    <button role="tab" aria-selected="false" data-tab="t-ransom">5 · Ransomware</button>
+  </div>
+
+  <!-- FILES -->
+  <div class="panel on" id="t-file" role="tabpanel">
+    <div class="meta">
+      <div><p class="label">Trigger</p><p>New or changed file in Downloads or Desktop (real Windows locations, OneDrive-aware), or a dashboard upload</p></div>
+      <div><p class="label">Endpoint</p><p><code>POST /scan/file</code></p></div>
+      <div><p class="label">Never runs the file</p><p>Purely static analysis</p></div>
+      <div><p class="label">Leaves the PC</p><p>Only the SHA-256 (VirusTotal)</p></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Check</th><th>What it detects</th><th class="n">Points</th><th>Category (cap)</th></tr>
+      <tr><td>Local threat list / EICAR</td><td>Hash on your own bad-hash list, or the EICAR test string</td><td class="n pts">100 (floor)</td><td>local_intel (100)</td></tr>
+      <tr><td>VirusTotal</td><td>Share of antivirus engines flagging this exact hash</td><td class="n pts">ratio × 90</td><td>reputation (90)</td></tr>
+      <tr><td>Disguise</td><td>Double extension <code>.pdf.exe</code> 30 · right-to-left override 35 · extension vs real type mismatch 20 · padded name 15</td><td class="n pts">15–35</td><td>structure (50)</td></tr>
+      <tr><td>Archives</td><td>Password-protected 15 · contains programs 18 · disguised files 25 · zip-slip 25 · decompression bomb 20</td><td class="n pts">15–25</td><td>structure (50)</td></tr>
+      <tr><td>YARA rules</td><td>Known malware patterns, weighted by rule severity</td><td class="n pts">sev × 7</td><td>rules (40)</td></tr>
+      <tr><td>Scripts</td><td>Credential theft 28 · ransomware 30 · download / obfuscation / evasion 14 · persistence 10 · download-and-run cradle +15 · hidden base64 +10</td><td class="n pts">6–30</td><td>script (60)</td></tr>
+      <tr><td>Office documents</td><td>VBA macros 15 · auto-run macro 20 · macro starts a shell 20 · remote template 25 · DDE 25</td><td class="n pts">10–25</td><td>document (55)</td></tr>
+      <tr><td>PDF</td><td>JavaScript 15 · auto-run JavaScript 15 · launch action 25 · embedded executable 20</td><td class="n pts">10–25</td><td>document (55)</td></tr>
+      <tr><td>Programs (PE)</td><td>Packer 15 · code injection 20 (5 without context) · keylogger hooks 20 · ransomware API combo 25 · fake system file 30 · hidden program in overlay 18 · tampered signature 30</td><td class="n pts">3–30</td><td>executable (70)</td></tr>
+      <tr><td>Indicators</td><td>Raw-IP URLs 10 · Tor .onion 15 · file-hosting / webhooks 10 · crypto wallet + ransom words 12</td><td class="n pts">10–15</td><td>indicators (25)</td></tr>
+      <tr><td>Entropy</td><td>Scrambled content (packed or encrypted); skipped for ZIP/DOCX/PDF/PNG</td><td class="n pts">7–15</td><td>entropy (15)</td></tr>
+      <tr><td>Embedded program</td><td>A Windows executable hidden inside a non-executable file</td><td class="n pts">25</td><td>embedded (30)</td></tr>
+    </table></div>
+    <div class="note"><b>Signature mitigation.</b> Windows verifies the Authenticode signature (<code>Get-AuthenticodeSignature</code>). A valid signature multiplies executable, strings, entropy, indicators, rules and embedded categories by 0.25. It never reduces reputation hits or disguise tricks: a signed program renamed <code>invoice.pdf.exe</code> is still a disguise.</div>
+    <p><b>Measured:</b> genuine Windows programs (notepad, cmd, kernel32.dll, explorer, svchost, powershell, certutil…) all score 0–5. Synthetic malicious samples (EICAR, download cradles, encoded PowerShell, macro documents, PDF auto-JS, zip-slip, embedded PE) all score moderate or higher. No real-malware detection rate is claimed, because no malware corpus is bundled.</p>
+  </div>
+
+  <!-- URLS -->
+  <div class="panel" id="t-url" role="tabpanel">
+    <div class="meta">
+      <div><p class="label">Triggers</p><p>Copied link (clipboard, every 0.8 s) · visited website (browser history, every 4 s) · Check link page</p></div>
+      <div><p class="label">Endpoint</p><p><code>POST /scan/url</code></p></div>
+      <div><p class="label">Browsers</p><p>Edge, Chrome, Brave, Firefox: every profile</p></div>
+      <div><p class="label">Runs in parallel</p><p>Safe Browsing, WHOIS, DNS, ML, live page</p></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Check</th><th>What it detects</th><th class="n">Points</th><th>Category (cap)</th></tr>
+      <tr><td>Reputation</td><td>Your blocklist 100 · Google Safe Browsing listing 60 (floor 70)</td><td class="n pts">60–100</td><td>reputation (100)</td></tr>
+      <tr><td>Brand impersonation</td><td>Brand in an unrelated domain 32 · lookalike characters 38 · digit swap (paypa1) 32 · mixed alphabets 35 · typosquat (edit distance) 25 · brand only in path 12</td><td class="n pts">12–38</td><td>brand (45)</td></tr>
+      <tr><td>Address structure</td><td><code>javascript:</code>/<code>data:</code> link 60 · decoy before <code>@</code> 22–35 · hidden IP notation 25 · downloads a program 18 · abused TLD 5–10 · shortener / dyn-DNS / free host 8–12 · random-looking name 10 · open redirect 10 · login over http 8</td><td class="n pts">5–60</td><td>structure (45)</td></tr>
+      <tr><td>ML model</td><td>Host-based classifier probability ≥ 0.569 → 15 · ≥ 0.90 → 30 · ≥ 0.97 → 40 (section 06)</td><td class="n pts">15–40</td><td>ml (40)</td></tr>
+      <tr><td>Domain age (WHOIS)</td><td>Under 30 days 15 · under 90 days 8 · under 6 months 3</td><td class="n pts">3–15</td><td>age (15)</td></tr>
+      <tr><td>Live page (copied / checked links only)</td><td>Brand login page on the wrong site 32 · password sent to another site 25 · tech-support scam 25 · wallet drainer 25 · auto download 20 · obfuscated JS 18 · hidden iframes 12</td><td class="n pts">4–32</td><td>live_page (55)</td></tr>
+      <tr><td>TLS certificate</td><td>Issued for a different site 20 · self-signed 15 · expired 15 · untrusted 10 · issued days ago 8</td><td class="n pts">8–20</td><td>tls (30)</td></tr>
+      <tr><td>Redirects</td><td>Private-address target 12 · ends on raw IP 10 · long chain 8 · https→http 8 · cross-site 6</td><td class="n pts">6–12</td><td>redirects (20)</td></tr>
+      <tr><td>Lexical / DNS / transport</td><td>IP as hostname 10 · very long 5 · login words 5 · domain doesn't resolve 5 · no https 5</td><td class="n pts">5–10</td><td>20 / 5 / 5</td></tr>
+    </table></div>
+    <div class="note"><b>Safe live fetching.</b> The live check resolves the domain first and connects only to the pinned public IP (no SSRF into your network), only on ports 80, 443, 8080 or 8443, with an 8 s timeout and a 250 KB page limit. <b>Visited pages are never fetched again</b>: re-opening could use up a one-time link. Their query string (<code>?token=…</code>) is dropped before checking, each site is checked at most every 30 minutes, and clean visited pages are not filed as cases.</div>
+    <div class="note"><b>Trusted sites.</b> For major legitimate domains (google.com, microsoft.com…) the heuristic categories are scaled by 0.3, unless Safe Browsing or a hard rule fires. This keeps false alarms on real sites near zero.</div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="panel" id="t-proc" role="tabpanel">
+    <div class="meta">
+      <div><p class="label">Trigger</p><p>Windows process-creation events (WMI every 0.5 s, kernel trace when admin) + 60 s safety sweep</p></div>
+      <div><p class="label">Endpoint</p><p><code>POST /scan/process</code></p></div>
+      <div><p class="label">Reported when</p><p>Local score ≥ 25</p></div>
+      <div><p class="label">Judges</p><p>Behaviour, not names</p></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Check</th><th>What it detects</th><th class="n">Points</th><th>Category (cap)</th></tr>
+      <tr><td>Parent chain</td><td>Office app starts a shell 65 · web server starts a shell (web shell) 60 · PDF reader starts a program 55 · WMI launch 35 · script host child 30 · browser child 28 · odd parent 10</td><td class="n pts">10–65</td><td>chain (70)</td></tr>
+      <tr><td>Identity</td><td>System process name outside Windows folder 50 · wrong parent for a system process 45 · one-letter lookalike (svch0st) 45</td><td class="n pts">45–50</td><td>identity (60)</td></tr>
+      <tr><td>Command line (regex rules)</td><td>Mimikatz 70 · LSASS dump 65 · regsvr32/mshta remote code 45 · new admin account 45 · certutil/bitsadmin download 38–40 · encoded PowerShell 35 · Invoke-Expression 25 · download 22 · autorun registry 22 · scheduled task 18 · policy bypass 15 · hidden window 12</td><td class="n pts">8–70</td><td>cmdline (80)</td></tr>
+      <tr><td>Path</td><td>Runs from Temp / Downloads / odd folders · disguised double extension 30</td><td class="n pts">up to 30</td><td>path (30)</td></tr>
+    </table></div>
+    <div class="note"><b>False-positive control.</b> A plain <code>powershell.exe</code> or <code>cmd.exe</code> is normal and scores low. Commands started under developer tooling (an editor, terminal or script runner) have their command-line category scaled by 0.4. Result: 0 of 443 normal processes flagged, down from 13–15.</div>
+  </div>
+
+  <!-- NETWORK -->
+  <div class="panel" id="t-net" role="tabpanel">
+    <div class="meta">
+      <div><p class="label">Trigger</p><p>Agent scans live connections every 5 s (psutil)</p></div>
+      <div><p class="label">Endpoint</p><p><code>POST /scan/network</code></p></div>
+      <div><p class="label">Reported when</p><p>Score ≥ 25 and rising by more than 5</p></div>
+      <div><p class="label">Dashboard</p><p>Live topology map: ports, programs, remote IPs</p></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Check</th><th>What it detects</th><th class="n">Points</th><th>Category (cap)</th></tr>
+      <tr><td>Blocklist</td><td>Destination on your IP blocklist</td><td class="n pts">100 (floor)</td><td>reputation (100)</td></tr>
+      <tr><td>Port intelligence</td><td>4444 Metasploit default 40 · Tor SOCKS 9050 28 · outside Remote Desktop 3389 20 · others by table</td><td class="n pts">up to 40</td><td>port (45)</td></tr>
+      <tr><td>Program context</td><td>Script / admin tool talking to the internet 32 · Office on an unusual port 30 · program in Temp/Downloads going online 15 · odd port 8</td><td class="n pts">8–32</td><td>context (50)</td></tr>
+      <tr><td>Beaconing</td><td>≥ 6 connections at a regular interval (coefficient of variation &lt; 0.25, mean ≥ 10 s): remote-control "check-in" pattern</td><td class="n pts">30</td><td>behaviour (40)</td></tr>
+    </table></div>
+    <p><b>Measured:</b> 0 of 67 live connections falsely flagged on the dev machine, while unit tests of real attack patterns (port 4444, beaconing, PowerShell going online) still score high.</p>
+  </div>
+
+  <!-- RANSOMWARE -->
+  <div class="panel" id="t-ransom" role="tabpanel">
+    <div class="meta">
+      <div><p class="label">Trigger</p><p>Change to a hidden decoy in Documents, Desktop or Pictures (watchdog, recursive)</p></div>
+      <div><p class="label">Endpoint</p><p><code>POST /scan/tripwire</code></p></div>
+      <div><p class="label">Containment</p><p>Suspect frozen (suspended) in about a second</p></div>
+      <div><p class="label">Status</p><p>Heartbeat every 60 s → Jail page panel</p></div>
+    </div>
+    <ol class="flow">
+      <li><div><b>Plant</b><p>5 realistic plain-text decoys (fake bank list, passwords, tax draft…) named to sort first (<code>!0_…</code>) and last (<code>zz_…</code>), because ransomware usually walks folders alphabetically. Their SHA-256 and entropy go in a manifest.</p></div></li>
+      <li><div><b>Watch</b><p>Any decoy rewritten, renamed or deleted trips the wire. It also counts bursts (files renamed to new extensions within 10 s) and ransom-note names like <code>HOW_TO_DECRYPT_FILES.txt</code>.</p></div></li>
+      <li><div><b>Blame</b><p>A sampler records every process's disk writes each second in one Windows call (<code>NtQuerySystemInformation</code>, about 15 ms for 470 processes). The heaviest recent writer is the suspect, ranked up for files open in the folders, recent start and running from a user folder.</p></div></li>
+      <li><div><b>Freeze</b><p>On a confident hit (decoy encrypted or renamed, or a mass rename to a ransomware extension) the suspect is suspended. Windows programs, Explorer, OneDrive and Sentinel are never frozen. Late hits stay attributed to the frozen program.</p></div></li>
+      <li><div><b>Decide &amp; re-arm</b><p>The case file offers End process, Unfreeze (harmless) or Freeze. Damaged decoys are rewritten 8 s later.</p></div></li>
+    </ol>
+    <div class="tbl"><table>
+      <tr><th>Signal</th><th class="n">Points</th><th>Category (cap)</th></tr>
+      <tr><td>Decoy overwritten with encrypted-looking data (entropy ≥ 7.2 bits/byte)</td><td class="n pts">75 (floor 85)</td><td>decoy (75)</td></tr>
+      <tr><td>Decoy renamed to a new extension</td><td class="n pts">60 (floor 80)</td><td>decoy (75)</td></tr>
+      <tr><td>Decoy deleted / changed</td><td class="n pts">50 / 40</td><td>decoy (75)</td></tr>
+      <tr><td>Several decoys hit · in several folders</td><td class="n pts">+20 · +10</td><td>spread (25)</td></tr>
+      <tr><td>≥ 10 renames to new extensions · ≥ 30 rewrites in 10 s</td><td class="n pts">+25 · +15</td><td>burst (30)</td></tr>
+      <tr><td>Ransom-style note appeared</td><td class="n pts">+30</td><td>note (30)</td></tr>
+      <tr><td>Known ransomware extension (.locked, .wncry, .lockbit…)</td><td class="n pts">+10</td><td>extension (10)</td></tr>
+      <tr><td>Strong suspect (two or more of: open files, recent start, user folder, heavy writes)</td><td class="n pts">+10</td><td>suspect (10)</td></tr>
+    </table></div>
+    <p><b>Measured live:</b> the safe simulator (<code>agent/demo_ransomware.py</code>) was frozen after 4 of 5 decoys, before it printed a single "still running" line, scored 100/100 critical, and was ended from the dashboard.</p>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────────────────────── -->
+<section id="ml">
+  <p class="label">06 · Machine-learning model</p>
+  <h2>URL classifier</h2>
+  <p class="kicker">A supervised model trained on a public, citable dataset with a leakage-safe split. It looks at the <b>scheme and host only</b>, on purpose.</p>
+  <div class="meta">
+    <div><p class="label">Dataset</p><p>PhiUSIIL (UCI #967), CC BY 4.0 · 235,795 URLs</p></div>
+    <div><p class="label">Classes</p><p>100,945 phishing · 134,850 legitimate</p></div>
+    <div><p class="label">Selected model</p><p>HistGradientBoosting (scikit-learn 1.5.2)</p></div>
+    <div><p class="label">Decision threshold</p><p>0.569 (tuned on validation)</p></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>10 input features</h3>
+      <div class="tbl"><table>
+        <tr><th>Feature</th><th>Meaning</th></tr>
+        <tr><td><code>url_length</code></td><td>Length of the normalised address</td></tr>
+        <tr><td><code>hostname_length</code></td><td>Length of the host name</td></tr>
+        <tr><td><code>hyphen_count</code></td><td>Hyphens in the host</td></tr>
+        <tr><td><code>at_symbol_count</code></td><td><code>@</code> characters (decoy trick)</td></tr>
+        <tr><td><code>digit_count</code></td><td>Digits in the host</td></tr>
+        <tr><td><code>https_used</code></td><td>Scheme is https</td></tr>
+        <tr><td><code>has_ip_address</code></td><td>Host is a raw IP</td></tr>
+        <tr><td><code>suspicious_word_count</code></td><td>Words like login, verify, secure</td></tr>
+        <tr><td><code>has_suspicious_keyword</code></td><td>Any such word present</td></tr>
+        <tr><td><code>has_punycode</code></td><td>Host encoded as punycode (xn--)</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>Why host-only</h3>
+      <p><b>Path leakage.</b> Every legitimate row in the dataset is a home page with no path. A full-URL model learns "has a path = phishing" and flagged <code>github.com/opencode-ai/opencode</code> as certain phishing.</p>
+      <p><b><code>www.</code> leakage.</b> 130,938 of 134,850 legitimate hosts start with <code>www.</code>. The prefix is normalised away and subdomain counts are excluded, otherwise <code>docs.python.org</code> gets flagged.</p>
+      <p><b>Grouped split.</b> Train / validation / test are split by <b>registered domain</b> (seed 42), so URLs from one site never appear in two splits. Without this, near-duplicates inflate the score.</p>
+      <p><b>Same code in training and serving.</b> Features come from Sentinel's own <code>extract_url_features</code>, so there is no training/serving skew.</p>
+    </div>
+  </div>
+  <h3>Model comparison (held-out test set, 30,309 URLs)</h3>
+  <div class="tbl"><table>
+    <tr><th>Model</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">ROC-AUC</th></tr>
+    <tr><td>Rule baseline</td><td class="n">0.8916</td><td class="n">0.9959</td><td class="n">0.6815</td><td class="n">0.8092</td><td class="n">—</td></tr>
+    <tr><td>Logistic regression</td><td class="n">0.9165</td><td class="n">0.9502</td><td class="n">0.7938</td><td class="n">0.8650</td><td class="n">0.9140</td></tr>
+    <tr><td>Random forest</td><td class="n">0.9183</td><td class="n">0.9234</td><td class="n">0.8262</td><td class="n">0.8721</td><td class="n">0.9187</td></tr>
+    <tr class="em"><td>HistGradientBoosting (deployed)</td><td class="n">0.9256</td><td class="n">0.9643</td><td class="n">0.8093</td><td class="n">0.8800</td><td class="n">0.9174</td></tr>
+  </table></div>
+  <p>HistGradientBoosting was chosen for the best accuracy and F1 with high precision: in security a false alarm costs user trust.</p>
+  <h3>The whole link engine (rules + ML), measured</h3>
+  <div class="tbl"><table>
+    <tr><th>Held-out split (4,000 phishing + 4,000 legit)</th><th class="n">Phishing caught</th><th class="n">Legit flagged</th><th class="n">Precision</th></tr>
+    <tr><td>Rules only, alert at moderate (25)</td><td class="n">4.0%</td><td class="n">0.08%</td><td class="n">98.2%</td></tr>
+    <tr class="em"><td>Rules + ML, alert at moderate (25)</td><td class="n">75.4%</td><td class="n">0.22%</td><td class="n">99.7%</td></tr>
+    <tr><td>Rules + ML, alert at high (55)</td><td class="n">13.7%</td><td class="n">0.00%</td><td class="n">100%</td></tr>
+  </table></div>
+  <div class="note"><b>How to read this honestly.</b> The rules are a precision and explanation tool; the ML model does the generic detection. A confident ML score alone reaches <i>moderate</i>; reaching <i>high</i> needs corroboration (impersonation, page content, Safe Browsing). The legitimate class is mostly https home pages, so "legit flagged" applies to home pages. The train split gave 76.6% / 0.30%, so there's no sign of overfitting.</div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────── -->
+<section id="response">
+  <p class="label">07 · Response actions</p>
+  <h2>Acting on a threat, safely</h2>
+  <div class="tbl"><table>
+    <tr><th>Action</th><th>For</th><th>What it does</th><th>Guard rails</th><th>Undo</th></tr>
+    <tr><td><b>Quarantine file</b></td><td>Files found by the agent</td><td>Moves the file into a vault, XOR-encoded so it can't run</td><td>SHA-256 must still match; never inside Windows, Program Files or Sentinel; only agent-reported paths</td><td>Restore (fingerprint re-checked)</td></tr>
+    <tr><td><b>Block domain</b></td><td>Link cases</td><td>Adds to Sentinel's blocklist; hosts-file entry when admin</td><td>Refuses major legitimate sites</td><td>Yes</td></tr>
+    <tr><td><b>Block address</b></td><td>Network cases</td><td>Adds to blocklist; Windows Firewall rule when admin</td><td>Refuses loopback</td><td>Yes</td></tr>
+    <tr><td><b>Freeze program</b></td><td>Ransomware cases</td><td>Suspends the process (it keeps memory but can't run)</td><td>PID must still be the same program; never system processes or Sentinel</td><td>Unfreeze</td></tr>
+    <tr><td><b>End process</b></td><td>Program &amp; ransomware cases</td><td>Terminates the process</td><td>Same PID checks; refuses genuine Windows processes</td><td>No</td></tr>
+    <tr><td><b>Pardon and trust</b></td><td>All</td><td>Closes the case and auto-closes future detections of the same hash / domain / program / connection</td><td>Recorded with who and why</td><td>Remove from trust list</td></tr>
+  </table></div>
+</section>
+
+<!-- 8 ─────────────────────────────────────────── -->
+<section id="agent">
+  <p class="label">08 · The agent</p>
+  <h2>Six monitors, one process</h2>
+  <div class="tbl"><table>
+    <tr><th>Monitor</th><th>Mechanism</th><th>Timing</th><th>Sends to backend when</th></tr>
+    <tr><td>Files</td><td>watchdog on Downloads + Desktop (Known Folder API, OneDrive-aware)</td><td class="mono">10 s debounce</td><td>Every new file</td></tr>
+    <tr><td>Copied links</td><td>Win32 clipboard API (with 64-bit-safe pointer types)</td><td class="mono">0.8 s</td><td>Every new link</td></tr>
+    <tr><td>Visited websites</td><td>Reads browser history databases (copied first: browsers lock them)</td><td class="mono">4 s · 30 min per site</td><td>Every new site; clean ones not filed</td></tr>
+    <tr><td>Processes</td><td>WMI <code>__InstanceCreationEvent</code> (kernel <code>Win32_ProcessStartTrace</code> when admin), polling fallback</td><td class="mono">0.5 s + 60 s sweep</td><td>Local score ≥ 25</td></tr>
+    <tr><td>Network</td><td>psutil connections + per-destination timing history for beacons</td><td class="mono">5 s</td><td>Score ≥ 25 and rising</td></tr>
+    <tr><td>Ransomware tripwire</td><td>Decoys + watchdog + one-call write sampler</td><td class="mono">1 s sample · 0.6 s batch</td><td>Any decoy change or strong burst</td></tr>
+  </table></div>
+  <p>Process and network judgement reuse the backend's own Python modules, so the agent and server can never disagree. Reports run in a small thread pool, so a slow backend never blocks event capture. The desktop popup is a separate Tk process (<code>toast_popup.py</code>) that floats above all windows and fades out by itself.</p>
+  <p>Agent CPU use: about <b>1% of one core</b>. It was 80% before the write sampler moved to the single-call API.</p>
+</section>
+
+<!-- 9 ─────────────────────────────────────────── -->
+<section id="backend">
+  <p class="label">09 · The backend</p>
+  <h2>FastAPI service</h2>
+  <div class="grid2">
+    <div>
+      <h3>API</h3>
+      <div class="tbl"><table>
+        <tr><th>Route</th><th>Purpose</th></tr>
+        <tr><td><code>POST /auth/register · /login</code>, <code>GET /auth/me</code></td><td>Accounts (bcrypt), JWT HS256, 24 h</td></tr>
+        <tr><td><code>POST /scan/file · url · process · network · tripwire</code></td><td>Detectors (agent key or JWT)</td></tr>
+        <tr><td><code>POST /scan/tripwire/status</code></td><td>Agent heartbeat</td></tr>
+        <tr><td><code>GET /incidents</code>, <code>/{id}</code>, <code>PATCH /{id}</code></td><td>Board, case file, status and notes</td></tr>
+        <tr><td><code>GET /incidents/stats/summary · export.csv</code></td><td>Overview numbers, CSV export</td></tr>
+        <tr><td><code>GET /monitor/processes · network · topology · tripwire</code></td><td>Live views (3 s cache)</td></tr>
+        <tr><td><code>/response/incidents/{id}</code>, <code>/trust</code>, <code>/actions</code>, <code>/undo</code></td><td>Response actions</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>Inside</h3>
+      <ul style="padding-left:18px;margin:0">
+        <li><b>Database</b> (SQLAlchemy): <code>users</code>, <code>incidents</code> (type, target, score, level, status, notes, evidence JSON, dedupe key), <code>trust_rules</code>, <code>response_actions</code>. PostgreSQL in production, SQLite in tests.</li>
+        <li><b>Deduplication</b>: the same item within 60 minutes updates the existing case (highest score wins, occurrences counted).</li>
+        <li><b>Evidence envelope</b>: first seen, last seen, occurrences and the latest raw detector output, so a verdict stays auditable even if scoring changes later.</li>
+        <li><b>Real time</b>: alerts go through Redis pub/sub to Socket.IO rooms (per user plus host), with a direct emit fallback when Redis is down.</li>
+        <li><b>Resilience</b>: Redis connect timeout 0.5 s and a 15 s circuit breaker, so a missing Redis never slows requests. Windows Selector event loop (<code>run.py</code>) avoids a WinError 64 crash.</li>
+        <li><b>AI report</b> (optional): Groq-hosted <code>openai/gpt-oss-120b</code> via the OpenAI client for high and critical cases, with a deterministic fallback report when no key is set.</li>
+        <li><b>Security</b>: agent key compared with <code>hmac.compare_digest</code>; only the agent can supply file paths, tripwire and visited-site events; SSRF-safe URL fetching.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ─────────────────────────────────────────── -->
+<section id="frontend">
+  <p class="label">10 · The dashboard</p>
+  <h2>React single-page app</h2>
+  <div class="tbl"><table>
+    <tr><th>Page</th><th>What the user does there</th></tr>
+    <tr><td>01 Overview</td><td>One sentence on how things stand, the three most dangerous open cases, counters, activity log</td></tr>
+    <tr><td>02 Wanted</td><td>All cases as notices or a list; filter by status, severity and kind; search; bulk actions; CSV export; keyboard j/k/Enter</td></tr>
+    <tr><td>03 Scan file · 04 Check link</td><td>On-demand checks with the full evidence breakdown and the anatomy of the address</td></tr>
+    <tr><td>05 Programs · 06 Network</td><td>Live process list with risk; live topology map of ports, programs and remote addresses</td></tr>
+    <tr><td>07 Jail</td><td>Ransomware tripwire status, quarantine vault, active blocks, trust list, all undoable</td></tr>
+    <tr><td>08 Method</td><td>How scoring works, for transparency</td></tr>
+    <tr><td>Case file (drawer)</td><td>Notice header with seal, risk meter, Take action, what happened / why / evidence ledger / what to do, notes, raw evidence</td></tr>
+  </table></div>
+  <p><b>Built with</b> React 18, Vite 5, Tailwind CSS 3 with CSS-variable colour tokens (day/night), framer-motion (page transitions, springs, layout animations), Lenis (smooth scrolling), Socket.IO client (live alerts), self-hosted fonts (Fraunces, IBM Plex). Pages are lazy-loaded, routing is hash-based, and motion respects the OS "reduce motion" setting.</p>
+</section>
+
+<!-- 11 ─────────────────────────────────────────── -->
+<section id="metrics">
+  <p class="label">11 · Metrics &amp; testing</p>
+  <h2>What was measured</h2>
+  <div class="grid2">
+    <div>
+      <h3>False positives on a real PC</h3>
+      <div class="tbl"><table>
+        <tr><th>Detector</th><th class="n">Before</th><th class="n">After</th></tr>
+        <tr><td>Normal processes flagged</td><td class="n">13–15 / 443</td><td class="n">0 / 443</td></tr>
+        <tr><td>Normal connections flagged</td><td class="n">—</td><td class="n">0 / 67</td></tr>
+        <tr><td>Genuine Windows files (notepad, kernel32…)</td><td class="n">kernel32 66, explorer 77</td><td class="n">0–5</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>Short-lived process capture</h3>
+      <div class="tbl"><table>
+        <tr><th>Process lifetime</th><th class="n">Old 4 s polling</th><th class="n">Event watcher</th></tr>
+        <tr><td>0.3 s</td><td class="n">20%</td><td class="n">50%</td></tr>
+        <tr><td>0.7 s</td><td class="n">20%</td><td class="n">100%</td></tr>
+        <tr><td>3.0 s</td><td class="n">40%</td><td class="n">100%</td></tr>
+        <tr class="em"><td>All (60 probes)</td><td class="n">33%</td><td class="n">77%</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <p><b>214 automated tests</b> (pytest) cover file and URL analysis, false-positive regressions, the incident API, migrations, process events, process/network scoring, response actions (with real processes the tests start themselves), the ransomware tripwire and visited-site checking. External keys are blanked in test runs, so no real data leaves the machine.</p>
+  <p>Measurement fixes: a DGA "random domain" rule was only 48% precise (a coin flip) and was removed, and its replacement is 94% precise. Noisy YARA rules for programs were dropped after they flagged Windows files.</p>
+</section>
+
+<!-- 12 ─────────────────────────────────────────── -->
+<section id="stack">
+  <p class="label">12 · Tech stack</p>
+  <h2>Libraries and why</h2>
+  <div class="tbl"><table>
+    <tr><th>Layer</th><th>Technology</th><th>Used for</th></tr>
+    <tr><td>API</td><td>FastAPI 0.115, Uvicorn, Pydantic 2</td><td>Async REST API, request validation</td></tr>
+    <tr><td>Data</td><td>SQLAlchemy 2, PostgreSQL 16 (psycopg2), SQLite</td><td>Incidents, users, trust rules, actions</td></tr>
+    <tr><td>Real time</td><td>python-socketio, Redis 5</td><td>Live alerts, pub/sub, cache</td></tr>
+    <tr><td>Auth</td><td>python-jose (JWT), passlib + bcrypt</td><td>Sessions, password hashing</td></tr>
+    <tr><td>File analysis</td><td>yara-python, pefile, PowerShell Authenticode</td><td>Pattern rules, Windows program structure, signatures</td></tr>
+    <tr><td>URL analysis</td><td>httpx, dnspython, python-whois, tldextract, cryptography</td><td>Live fetch, DNS, domain age, registered domain, TLS</td></tr>
+    <tr><td>ML</td><td>scikit-learn 1.5.2, pandas, numpy, joblib</td><td>Training and serving the URL classifier</td></tr>
+    <tr><td>Agent</td><td>psutil, watchdog, pywin32 (WMI), ctypes, Tkinter</td><td>Processes, files, Windows events, clipboard, write counters, popup</td></tr>
+    <tr><td>AI (optional)</td><td>OpenAI client → Groq</td><td>Narrative incident reports</td></tr>
+    <tr><td>Frontend</td><td>React 18, Vite 5, Tailwind 3, framer-motion, Lenis, socket.io-client</td><td>Dashboard UI and motion</td></tr>
+    <tr><td>Ops</td><td>Docker Compose, pytest</td><td>Postgres/Redis containers, tests</td></tr>
+  </table></div>
+</section>
+
+<!-- 13 ─────────────────────────────────────────── -->
+<section id="limits">
+  <p class="label">13 · Limits &amp; future work</p>
+  <h2>Honest boundaries</h2>
+  <div class="grid2">
+    <div class="note warn" style="margin:0">
+      <p class="label">Current limits</p>
+      <ul style="padding-left:18px;margin:6px 0 0">
+        <li>Detects and responds; doesn't <b>prevent</b> execution (that needs a kernel driver).</li>
+        <li>Visited websites are checked seconds <b>after</b> opening; private windows aren't recorded by browsers.</li>
+        <li>No real-malware detection rate for files (no malware corpus); synthetic samples are regression tests.</li>
+        <li>Hidden decoys miss ransomware that overwrites with "create new" (common patterns are caught).</li>
+        <li>WMI without admin can miss processes shorter than 0.5 s.</li>
+        <li>Agent runs as a user process, not a protected Windows service.</li>
+        <li>Only the top level of Downloads and Desktop is watched.</li>
+      </ul>
+    </div>
+    <div class="note" style="margin:0">
+      <p class="label">Next steps</p>
+      <ul style="padding-left:18px;margin:6px 0 0">
+        <li>Live monitoring of startup entries (Run keys, scheduled tasks, services).</li>
+        <li>Automatic threat-intel feeds (URLhaus, MalwareBazaar, Feodo Tracker).</li>
+        <li>File ML model (EMBER-style) for a measured file detection rate.</li>
+        <li>Attack storyline: link download → process → connection into one case, with MITRE ATT&amp;CK tags.</li>
+        <li>Windows service with tamper protection; browser extension to block before load.</li>
+        <li>AES-GCM quarantine encryption; login rate limiting; user roles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ─────────────────────────────────────────── -->
+<section id="demo">
+  <p class="label">14 · Demo script (about 5 minutes)</p>
+  <h2>What to show, in order</h2>
+  <ol class="flow">
+    <li><div><b>Login page</b><p>"Sentinel is a marshal for this computer". Sign in.</p></div></li>
+    <li><div><b>Overview</b><p>One sentence tells the state; the three most wanted notices; the counters.</p></div></li>
+    <li><div><b>Check link</b><p>Paste <code>http://paypa1-login.xyz/verify</code>. Show the anatomy (real owner vs decoy) and the points ledger.</p></div></li>
+    <li><div><b>Copy a link</b><p>Copy the same link anywhere: the agent checks it automatically and the desktop alert appears.</p></div></li>
+    <li><div><b>Scan file</b><p>Drop a test file; walk through the evidence and the signature mitigation.</p></div></li>
+    <li><div><b>Network</b><p>The live map: your PC, its open ports, the programs and their real connections.</p></div></li>
+    <li><div><b>Finale: ransomware</b><p>Run <code>python agent/demo_ransomware.py</code>. The desktop alert fires, the program is frozen, the critical notice appears. Open it and click <b>Stop program</b>. Show the Jail page: tripwire re-armed.</p></div></li>
+    <li><div><b>Method</b><p>If asked how scores work: every point is named and capped; nothing is a black box.</p></div></li>
+  </ol>
+</section>
+
+<!-- 15 ─────────────────────────────────────────── -->
+<section id="qa">
+  <p class="label">15 · Interview Q&amp;A</p>
+  <h2>Questions you'll likely get</h2>
+  <details><summary>How is this different from an antivirus?</summary><div>An antivirus mainly matches known signatures and blocks. Sentinel is a monitoring and response layer: it combines reputation, static analysis, behaviour (process chains, beacons, decoys) and an ML model, and above all it <b>explains</b> every verdict with named, weighted evidence and gives safe, undoable responses. It's meant to sit alongside an antivirus, not replace it.</div></details>
+  <details><summary>Why did you choose HistGradientBoosting?</summary><div>On the held-out test set it had the best accuracy (0.926) and F1 (0.880) with high precision (0.964), compared with logistic regression and random forest. Gradient boosting handles mixed-scale features and non-linear interactions without scaling, is fast to serve, and the 0.569 threshold was tuned on a separate validation split.</div></details>
+  <details><summary>How did you avoid data leakage?</summary><div>Two ways. First, the split is grouped by registered domain, so one site's URLs never appear in both train and test. Second, I inspected the dataset: legitimate rows are all home pages and mostly start with <code>www.</code>, so a full-URL model learns shortcuts. I removed path features and normalised <code>www.</code>, and confirmed the problem with an ablation (the leaky model flagged a real GitHub repo page as phishing).</div></details>
+  <details><summary>What are your precision and recall, and why does precision matter more?</summary><div>The deployed classifier: precision 0.964, recall 0.809 on 30,309 held-out URLs. The whole link engine at the moderate threshold catches 75.4% of phishing with 99.7% precision (0.22% of legitimate home pages flagged). In security tools, false alarms train users to ignore alerts, so I tuned for precision and require corroboration before "high".</div></details>
+  <details><summary>How does the scoring work? Isn't it arbitrary?</summary><div>Every detector emits signals with points into one ledger. Categories are capped so no single noisy check decides alone, hard evidence sets floors, and verified signatures or trusted sites scale suspicion down. The weights are heuristics, but they were tuned against measurements: false positives on 443 real processes, 67 connections and real Windows files, and the PhiUSIIL evaluation. A 48%-precise rule was removed because of that measurement.</div></details>
+  <details><summary>How does the ransomware detection work, and can it be fooled?</summary><div>Hidden decoy files sit in user folders; nobody legitimately touches them, so a change is a very strong signal. The agent names the program that wrote the most just before (one Windows call for all processes) and freezes it within about a second. Limits: some files can be encrypted before the freeze, blame is a well-founded guess, and hidden decoys miss one rare overwrite pattern. Visible decoys (a setting) close that gap.</div></details>
+  <details><summary>How do you detect suspicious processes without flagging PowerShell all the time?</summary><div>By context, not name. Sentinel looks at who started the process (Office starting a shell is the classic macro pattern), what the command line does (encoded commands, download cradles, LOLBins like certutil and mshta, Mimikatz), where it runs from, and whether it impersonates a system process. Plain PowerShell is fine; commands under developer tooling are scaled down. That took false positives from 13–15 to 0 out of 443.</div></details>
+  <details><summary>What is beaconing and how do you detect it?</summary><div>Remote-control malware "checks in" with its server at a regular interval. The agent keeps connection timestamps per destination. With at least 6 connections, a mean gap of 10 s or more and a coefficient of variation under 0.25 (very regular), it adds a beacon signal worth 30 points.</div></details>
+  <details><summary>Is it safe to fetch a suspicious page from the backend?</summary><div>The live check resolves the domain, refuses private or reserved addresses, connects to the pinned public IP (no DNS-rebinding or SSRF into the LAN), only on allowed ports, with an 8 s timeout and size limits. Pages you already visited are never fetched again, because that could consume one-time links.</div></details>
+  <details><summary>What about privacy?</summary><div>Files never leave the PC: only the SHA-256 goes to VirusTotal. Visited-site checks drop the query string, check each site at most every 30 minutes, and don't file clean pages. Findings are stored locally. External keys are optional, and tests run with them blanked.</div></details>
+  <details><summary>How is the system secured?</summary><div>Passwords hashed with bcrypt, JWT (HS256, 24 h) for users, an agent API key compared in constant time, per-user visibility of incidents, and only the agent may report file paths, tripwire and visited-site events. Response actions verify identity before acting (hash still matches, PID still the same program) and refuse system processes, Windows folders and Sentinel itself.</div></details>
+  <details><summary>How does real-time alerting work?</summary><div>When a case is created the backend publishes it to Redis; a subscriber emits it over Socket.IO to the user's and host's rooms, and the dashboard updates live. If Redis is down, a circuit breaker skips it and Socket.IO emits directly. The agent separately shows a desktop popup for high and critical findings.</div></details>
+  <details><summary>What would you improve with more time?</summary><div>Live startup-entry monitoring, automatic threat-intel feeds, a file ML model trained on EMBER for a real detection rate, an attack storyline that links related events with MITRE ATT&amp;CK tags, running the agent as a protected Windows service, and a browser extension to block before a page loads.</div></details>
+  <details><summary>What was the hardest bug?</summary><div>Several good stories: the agent blamed and froze an innocent shell because late decoy events arrived after the real culprit was frozen (fixed by attributing them to the frozen program); the write sampler used 80% of a core because psutil reads counters per process (fixed with one <code>NtQuerySystemInformation</code> call, 2.4 s → 15 ms); and a 64-bit clipboard pointer truncation that crashed the agent with an access violation.</div></details>
+</section>
+
+</main>
+</div>
+
+<div class="wrap"><footer>Sentinel · static, behavioural &amp; reputation analysis with explainable scoring · built as a final-year project · facts in this guide come from the code, ml/RESULTS.md and ml/DETECTION_EVAL.md</footer></div>
+
+<script>
+(function(){
+  // theme
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function cur(){var t=root.getAttribute('data-theme'); if(t) return t; return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  function label(){btn.textContent = cur()==='dark' ? 'Day' : 'Night';}
+  try{var s=localStorage.getItem('sentinel_guide_theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  label();
+  btn.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('sentinel_guide_theme',n);}catch(e){} label();});
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected', x===b?'true':'false');});
+    [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){p.classList.toggle('on', p.id===b.dataset.tab);});
+  });});
+  // toc highlight
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('on');}); var a=map[e.target.id]; if(a) a.classList.add('on'); }});},{rootMargin:'-40% 0px -55% 0px'});
+    [].slice.call(document.querySelectorAll('main section')).forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>

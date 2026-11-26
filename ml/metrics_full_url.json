@@ -1,0 +1,219 @@
+{
+  "feature_mode": "full",
+  "generated_at": "2026-11-16T11:27:10.824890+00:00",
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL (Website)",
+    "citation": "Prasad, A. & Chandra, S. (2024), DOI 10.1016/j.cose.2023.103545",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/static/public/967/phiusiil+phishing+url+dataset.zip",
+    "sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "rows_used": 235795,
+    "phishing_rows": 100945,
+    "legitimate_rows": 134850,
+    "skipped_rows": 0,
+    "used_feature_cache": false
+  },
+  "split": {
+    "train": {
+      "rows": 172010,
+      "sites": 123057,
+      "phishing_rate": 0.4516
+    },
+    "validation": {
+      "rows": 33470,
+      "sites": 26474,
+      "phishing_rate": 0.3898
+    },
+    "test": {
+      "rows": 30315,
+      "sites": 26427,
+      "phishing_rate": 0.3371
+    }
+  },
+  "models": {
+    "rule_baseline": {
+      "validation": null,
+      "test": {
+        "threshold": null,
+        "accuracy": 0.9084,
+        "precision": 0.9961,
+        "recall": 0.7311,
+        "f1": 0.8433,
+        "confusion_matrix": [
+          [
+            20066,
+            29
+          ],
+          [
+            2748,
+            7472
+          ]
+        ],
+        "roc_auc": null,
+        "pr_auc": null,
+        "brier": null
+      },
+      "artifact_size_mb": null,
+      "fit_seconds": null
+    },
+    "logistic_regression": {
+      "validation": {
+        "threshold": 0.5,
+        "accuracy": 0.9894,
+        "precision": 0.9978,
+        "recall": 0.975,
+        "f1": 0.9863,
+        "confusion_matrix": [
+          [
+            20397,
+            28
+          ],
+          [
+            326,
+            12719
+          ]
+        ],
+        "roc_auc": 0.9954,
+        "pr_auc": 0.9962,
+        "brier": 0.0091,
+        "best_f1_threshold": 0.3293,
+        "best_f1_value": 0.9906
+      },
+      "test": {
+        "threshold": 0.3292999674620664,
+        "accuracy": 0.9911,
+        "precision": 0.991,
+        "recall": 0.9826,
+        "f1": 0.9868,
+        "confusion_matrix": [
+          [
+            20004,
+            91
+          ],
+          [
+            178,
+            10042
+          ]
+        ],
+        "roc_auc": 0.9936,
+        "pr_auc": 0.994,
+        "brier": 0.0103
+      },
+      "artifact_size_mb": 0.0,
+      "fit_seconds": 0.3
+    },
+    "random_forest": {
+      "validation": {
+        "threshold": 0.5,
+        "accuracy": 0.9947,
+        "precision": 0.9988,
+        "recall": 0.9875,
+        "f1": 0.9931,
+        "confusion_matrix": [
+          [
+            20409,
+            16
+          ],
+          [
+            163,
+            12882
+          ]
+        ],
+        "roc_auc": 0.9959,
+        "pr_auc": 0.9966,
+        "brier": 0.007,
+        "best_f1_threshold": 0.6412,
+        "best_f1_value": 0.9932
+      },
+      "test": {
+        "threshold": 0.6412491980683862,
+        "accuracy": 0.9942,
+        "precision": 0.9998,
+        "recall": 0.9829,
+        "f1": 0.9913,
+        "confusion_matrix": [
+          [
+            20093,
+            2
+          ],
+          [
+            175,
+            10045
+          ]
+        ],
+        "roc_auc": 0.9948,
+        "pr_auc": 0.9949,
+        "brier": 0.0079
+      },
+      "artifact_size_mb": 0.79,
+      "fit_seconds": 2.2
+    },
+    "hist_gradient_boosting": {
+      "validation": {
+        "threshold": 0.5,
+        "accuracy": 0.9945,
+        "precision": 0.9984,
+        "recall": 0.9876,
+        "f1": 0.9929,
+        "confusion_matrix": [
+          [
+            20404,
+            21
+          ],
+          [
+            162,
+            12883
+          ]
+        ],
+        "roc_auc": 0.9957,
+        "pr_auc": 0.9964,
+        "brier": 0.0051,
+        "best_f1_threshold": 0.9503,
+        "best_f1_value": 0.9932
+      },
+      "test": {
+        "threshold": 0.9503430091442809,
+        "accuracy": 0.994,
+        "precision": 0.9998,
+        "recall": 0.9824,
+        "f1": 0.991,
+        "confusion_matrix": [
+          [
+            20093,
+            2
+          ],
+          [
+            180,
+            10040
+          ]
+        ],
+        "roc_auc": 0.995,
+        "pr_auc": 0.9949,
+        "brier": 0.0059
+      },
+      "artifact_size_mb": 0.33,
+      "fit_seconds": 1.9
+    }
+  },
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "hyphen_count",
+    "at_symbol_count",
+    "digit_count",
+    "https_used",
+    "has_ip_address",
+    "suspicious_word_count",
+    "has_suspicious_keyword",
+    "has_punycode"
+  ],
+  "selected_model": "hist_gradient_boosting",
+  "thresholds": {
+    "default": 0.5,
+    "selected": 0.9503
+  },
+  "selection_rule": "Highest validation ROC-AUC; when the top two are within 0.002 ROC-AUC and the smaller model is at least 2x smaller, prefer the smaller artifact so the app stays reproducible and lightweight.",
+  "runtime_seconds": 14.5
+}

@@ -1,0 +1,5 @@
+# Known-bad file hashes (MD5 / SHA-1 / SHA-256), one per line, with an optional "# label".
+# Append indicators from any feed (MalwareBazaar, your SOC, VirusTotal) - no restart needed.
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f  # EICAR standard antivirus test file
+44d88612fea8a8f36de82e1278abb02f  # EICAR standard antivirus test file (MD5)
+3395856ce81f2b7382dee72602f798b642f14140  # EICAR standard antivirus test file (SHA-1)

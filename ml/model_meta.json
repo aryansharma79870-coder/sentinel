@@ -1,0 +1,20 @@
+{
+  "feature_mode": "host",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "hyphen_count",
+    "at_symbol_count",
+    "digit_count",
+    "https_used",
+    "has_ip_address",
+    "suspicious_word_count",
+    "has_suspicious_keyword",
+    "has_punycode"
+  ],
+  "selected_model": "hist_gradient_boosting",
+  "threshold": 0.569,
+  "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "sklearn_version": "1.5.2",
+  "trained_at": "2026-11-16T11:26:42.513498+00:00"
+}

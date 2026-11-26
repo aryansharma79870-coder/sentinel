@@ -1,0 +1,578 @@
+{
+    "esrv_svc.exe|127.0.0.1|54657": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54657,
+        "first_seen": 1790419844.0629506,
+        "last_seen": 1790419844.0629506,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|49350": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 49350,
+        "first_seen": 1790419844.0638866,
+        "last_seen": 1790419977.1867683,
+        "connection_count": 40
+    },
+    "FileCoAuth.exe|40.104.77.82|443": {
+        "process_name": "FileCoAuth.exe",
+        "pid": 37720,
+        "remote_ip": "40.104.77.82",
+        "remote_port": 443,
+        "first_seen": 1790419846.072619,
+        "last_seen": 1790419846.0765636,
+        "connection_count": 2
+    },
+    "Unknown process|127.0.0.1|49350": {
+        "process_name": "Unknown process",
+        "pid": 0,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 49350,
+        "first_seen": 1790419846.0740101,
+        "last_seen": 1790419979.203018,
+        "connection_count": 123
+    },
+    "msedgewebview2.exe|172.202.65.254|443": {
+        "process_name": "msedgewebview2.exe",
+        "pid": 29400,
+        "remote_ip": "172.202.65.254",
+        "remote_port": 443,
+        "first_seen": 1790419846.0747685,
+        "last_seen": 1790419846.0747685,
+        "connection_count": 1
+    },
+    "msedgewebview2.exe|13.107.3.254|443": {
+        "process_name": "msedgewebview2.exe",
+        "pid": 29400,
+        "remote_ip": "13.107.3.254",
+        "remote_port": 443,
+        "first_seen": 1790419846.075624,
+        "last_seen": 1790419846.075624,
+        "connection_count": 1
+    },
+    "FileCoAuth.exe|20.190.175.152|443": {
+        "process_name": "FileCoAuth.exe",
+        "pid": 37720,
+        "remote_ip": "20.190.175.152",
+        "remote_port": 443,
+        "first_seen": 1790419846.0770893,
+        "last_seen": 1790419846.0770893,
+        "connection_count": 1
+    },
+    "msedgewebview2.exe|None|None": {
+        "process_name": "msedgewebview2.exe",
+        "pid": 29400,
+        "remote_ip": null,
+        "remote_port": null,
+        "first_seen": 1790419846.077696,
+        "last_seen": 1790419846.077696,
+        "connection_count": 1
+    },
+    "msedgewebview2.exe|204.79.197.222|443": {
+        "process_name": "msedgewebview2.exe",
+        "pid": 29400,
+        "remote_ip": "204.79.197.222",
+        "remote_port": 443,
+        "first_seen": 1790419848.0882235,
+        "last_seen": 1790419848.0882235,
+        "connection_count": 1
+    },
+    "msedgewebview2.exe|40.90.70.25|443": {
+        "process_name": "msedgewebview2.exe",
+        "pid": 29400,
+        "remote_ip": "40.90.70.25",
+        "remote_port": 443,
+        "first_seen": 1790419848.0894105,
+        "last_seen": 1790419938.868736,
+        "connection_count": 4
+    },
+    "esrv_svc.exe|127.0.0.1|65129": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 65129,
+        "first_seen": 1790419848.090055,
+        "last_seen": 1790419848.090055,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|65130": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 65130,
+        "first_seen": 1790419848.0906937,
+        "last_seen": 1790419848.0906937,
+        "connection_count": 1
+    },
+    "Antigravity IDE.exe|13.107.5.93|443": {
+        "process_name": "Antigravity IDE.exe",
+        "pid": 39232,
+        "remote_ip": "13.107.5.93",
+        "remote_port": 443,
+        "first_seen": 1790419848.0937226,
+        "last_seen": 1790419858.1625342,
+        "connection_count": 2
+    },
+    "language_server_windows_x64.exe|172.217.117.4|443": {
+        "process_name": "language_server_windows_x64.exe",
+        "pid": 23576,
+        "remote_ip": "172.217.117.4",
+        "remote_port": 443,
+        "first_seen": 1790419850.1038272,
+        "last_seen": 1790419973.1519675,
+        "connection_count": 22
+    },
+    "esrv_svc.exe|127.0.0.1|56149": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 56149,
+        "first_seen": 1790419850.1062846,
+        "last_seen": 1790419850.1062846,
+        "connection_count": 1
+    },
+    "msedgewebview2.exe|42.106.164.40|443": {
+        "process_name": "msedgewebview2.exe",
+        "pid": 29400,
+        "remote_ip": "42.106.164.40",
+        "remote_port": 443,
+        "first_seen": 1790419850.1078973,
+        "last_seen": 1790419850.1078973,
+        "connection_count": 1
+    },
+    "brave.exe|None|None": {
+        "process_name": "brave.exe",
+        "pid": 25152,
+        "remote_ip": null,
+        "remote_port": null,
+        "first_seen": 1790419850.1086345,
+        "last_seen": 1790419916.684772,
+        "connection_count": 10
+    },
+    "Unknown process|172.217.117.4|443": {
+        "process_name": "Unknown process",
+        "pid": 0,
+        "remote_ip": "172.217.117.4",
+        "remote_port": 443,
+        "first_seen": 1790419854.131721,
+        "last_seen": 1790419977.1788075,
+        "connection_count": 18
+    },
+    "Unknown process|13.107.5.93|443": {
+        "process_name": "Unknown process",
+        "pid": 0,
+        "remote_ip": "13.107.5.93",
+        "remote_port": 443,
+        "first_seen": 1790419854.1326041,
+        "last_seen": 1790419862.1914258,
+        "connection_count": 2
+    },
+    "esrv_svc.exe|127.0.0.1|49281": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 49281,
+        "first_seen": 1790419860.176848,
+        "last_seen": 1790419860.176848,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|60112": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 60112,
+        "first_seen": 1790419866.2214313,
+        "last_seen": 1790419866.2214313,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|60113": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 60113,
+        "first_seen": 1790419866.2265882,
+        "last_seen": 1790419866.2265882,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|52386": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 52386,
+        "first_seen": 1790419868.2511709,
+        "last_seen": 1790419868.2511709,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|52390": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 52390,
+        "first_seen": 1790419870.2821977,
+        "last_seen": 1790419870.2821977,
+        "connection_count": 1
+    },
+    "NVIDIA Overlay.exe|None|None": {
+        "process_name": "NVIDIA Overlay.exe",
+        "pid": 31788,
+        "remote_ip": null,
+        "remote_port": null,
+        "first_seen": 1790419876.3284216,
+        "last_seen": 1790419906.5564222,
+        "connection_count": 3
+    },
+    "EOSOverlayRenderer-Win64-Shipping.exe|None|None": {
+        "process_name": "EOSOverlayRenderer-Win64-Shipping.exe",
+        "pid": 27144,
+        "remote_ip": null,
+        "remote_port": null,
+        "first_seen": 1790419876.3293505,
+        "last_seen": 1790419920.719386,
+        "connection_count": 3
+    },
+    "esrv_svc.exe|127.0.0.1|56552": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 56552,
+        "first_seen": 1790419880.3513868,
+        "last_seen": 1790419880.3513868,
+        "connection_count": 1
+    },
+    "Unknown process|142.250.207.193|443": {
+        "process_name": "Unknown process",
+        "pid": 0,
+        "remote_ip": "142.250.207.193",
+        "remote_port": 443,
+        "first_seen": 1790419884.3793094,
+        "last_seen": 1790419884.3793094,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|63870": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 63870,
+        "first_seen": 1790419886.39179,
+        "last_seen": 1790419886.39179,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|63869": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 63869,
+        "first_seen": 1790419886.395843,
+        "last_seen": 1790419886.395843,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|63872": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 63872,
+        "first_seen": 1790419888.4085214,
+        "last_seen": 1790419888.4085214,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|57948": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 57948,
+        "first_seen": 1790419896.469677,
+        "last_seen": 1790419896.469677,
+        "connection_count": 1
+    },
+    "EpicGamesLauncher.exe|52.203.163.27|443": {
+        "process_name": "EpicGamesLauncher.exe",
+        "pid": 25612,
+        "remote_ip": "52.203.163.27",
+        "remote_port": 443,
+        "first_seen": 1790419898.4883995,
+        "last_seen": 1790419898.4883995,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|53111": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 53111,
+        "first_seen": 1790419898.4906583,
+        "last_seen": 1790419898.4906583,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|53113": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 53113,
+        "first_seen": 1790419900.5034359,
+        "last_seen": 1790419900.5034359,
+        "connection_count": 1
+    },
+    "com.docker.backend.exe|54.163.93.65|443": {
+        "process_name": "com.docker.backend.exe",
+        "pid": 18188,
+        "remote_ip": "54.163.93.65",
+        "remote_port": 443,
+        "first_seen": 1790419902.528024,
+        "last_seen": 1790419902.528024,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|52133": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 52133,
+        "first_seen": 1790419906.552727,
+        "last_seen": 1790419906.552727,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|52134": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 52134,
+        "first_seen": 1790419906.5576901,
+        "last_seen": 1790419906.5576901,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|52137": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 52137,
+        "first_seen": 1790419908.5747123,
+        "last_seen": 1790419908.5747123,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|55094": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 55094,
+        "first_seen": 1790419910.6037586,
+        "last_seen": 1790419910.6037586,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|55096": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 55096,
+        "first_seen": 1790419912.6366272,
+        "last_seen": 1790419912.6366272,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|55098": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 55098,
+        "first_seen": 1790419914.6556618,
+        "last_seen": 1790419914.6556618,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|53284": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 53284,
+        "first_seen": 1790419918.7051466,
+        "last_seen": 1790419918.7051466,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|50519": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 50519,
+        "first_seen": 1790419924.751999,
+        "last_seen": 1790419924.751999,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|50525": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 50525,
+        "first_seen": 1790419926.7677941,
+        "last_seen": 1790419926.7677941,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|63820": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 63820,
+        "first_seen": 1790419928.788796,
+        "last_seen": 1790419928.788796,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|54190": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54190,
+        "first_seen": 1790419934.8314805,
+        "last_seen": 1790419934.8314805,
+        "connection_count": 1
+    },
+    "esrv.exe|127.0.0.1|49350": {
+        "process_name": "esrv.exe",
+        "pid": 9468,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 49350,
+        "first_seen": 1790419934.8338785,
+        "last_seen": 1790419934.8338785,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|54193": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54193,
+        "first_seen": 1790419936.8446913,
+        "last_seen": 1790419936.8446913,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|54192": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54192,
+        "first_seen": 1790419936.8494399,
+        "last_seen": 1790419936.8494399,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|54197": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54197,
+        "first_seen": 1790419938.8714519,
+        "last_seen": 1790419938.8714519,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|61198": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 61198,
+        "first_seen": 1790419946.9412668,
+        "last_seen": 1790419946.9412668,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|61200": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 61200,
+        "first_seen": 1790419948.9623418,
+        "last_seen": 1790419948.9623418,
+        "connection_count": 1
+    },
+    "svchost.exe|20.190.146.32|443": {
+        "process_name": "svchost.exe",
+        "pid": 38848,
+        "remote_ip": "20.190.146.32",
+        "remote_port": 443,
+        "first_seen": 1790419954.9962244,
+        "last_seen": 1790419954.9962244,
+        "connection_count": 1
+    },
+    "Unknown process|20.190.146.32|443": {
+        "process_name": "Unknown process",
+        "pid": 0,
+        "remote_ip": "20.190.146.32",
+        "remote_port": 443,
+        "first_seen": 1790419954.997966,
+        "last_seen": 1790419954.997966,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|57203": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 57203,
+        "first_seen": 1790419957.0148206,
+        "last_seen": 1790419957.0148206,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|53100": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 53100,
+        "first_seen": 1790419959.0439782,
+        "last_seen": 1790419959.0439782,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|64987": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 64987,
+        "first_seen": 1790419967.0952914,
+        "last_seen": 1790419967.0952914,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|64986": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 64986,
+        "first_seen": 1790419967.0982132,
+        "last_seen": 1790419967.0982132,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|64989": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 64989,
+        "first_seen": 1790419969.114525,
+        "last_seen": 1790419969.114525,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|53995": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 53995,
+        "first_seen": 1790419971.1349883,
+        "last_seen": 1790419971.1349883,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|53994": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 53994,
+        "first_seen": 1790419971.1381674,
+        "last_seen": 1790419971.1381674,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|54350": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54350,
+        "first_seen": 1790419977.1753452,
+        "last_seen": 1790419977.1753452,
+        "connection_count": 1
+    },
+    "esrv_svc.exe|127.0.0.1|54349": {
+        "process_name": "esrv_svc.exe",
+        "pid": 25960,
+        "remote_ip": "127.0.0.1",
+        "remote_port": 54349,
+        "first_seen": 1790419977.1882596,
+        "last_seen": 1790419977.1882596,
+        "connection_count": 1
+    }
+}

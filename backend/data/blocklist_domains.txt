@@ -1,0 +1,4 @@
+# Blocked domains, one per line. A listed domain also matches all of its subdomains.
+# Add domains from URLhaus, PhishTank, OpenPhish or your own incident history.
+# The .test TLD is reserved and never resolves; this entry exists so you can try the feature:
+sentinel-blocklist-demo.test  # demo entry for testing the blocklist

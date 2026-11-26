@@ -1,0 +1,349 @@
+{
+  "split": "test",
+  "sample": {
+    "phishing": 4000,
+    "legitimate": 4000
+  },
+  "rules_only": {
+    "alert_moderate_25": {
+      "threshold": 25,
+      "phishing_caught": 0.0403,
+      "legit_homepages_flagged": 0.0008,
+      "precision": 0.9817,
+      "f1": 0.0773,
+      "tp": 161,
+      "fp": 3,
+      "fn": 3839,
+      "tn": 3997
+    },
+    "alert_high_55": {
+      "threshold": 55,
+      "phishing_caught": 0.0025,
+      "legit_homepages_flagged": 0.0,
+      "precision": 1.0,
+      "f1": 0.005,
+      "tp": 10,
+      "fp": 0,
+      "fn": 3990,
+      "tn": 4000
+    },
+    "mean_score": {
+      "phishing": 7.2,
+      "legitimate": 0.1
+    },
+    "signals": [
+      {
+        "signal": "no_https",
+        "phishing_hits": 2685,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "tld_high",
+        "phishing_hits": 402,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "tld_mid",
+        "phishing_hits": 327,
+        "legit_hits": 27,
+        "precision": 0.924
+      },
+      {
+        "signal": "deep_subdomains",
+        "phishing_hits": 195,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "lex_long",
+        "phishing_hits": 159,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "http_login",
+        "phishing_hits": 150,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "brand_in_url",
+        "phishing_hits": 93,
+        "legit_hits": 3,
+        "precision": 0.969
+      },
+      {
+        "signal": "dga_like",
+        "phishing_hits": 73,
+        "legit_hits": 5,
+        "precision": 0.936
+      },
+      {
+        "signal": "lex_words",
+        "phishing_hits": 66,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "shortener",
+        "phishing_hits": 63,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "very_long",
+        "phishing_hits": 63,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "lex_ip",
+        "phishing_hits": 39,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "many_hyphens",
+        "phishing_hits": 32,
+        "legit_hits": 3,
+        "precision": 0.914
+      },
+      {
+        "signal": "heavy_encoding",
+        "phishing_hits": 17,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "exec_download",
+        "phishing_hits": 17,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "abused_host",
+        "phishing_hits": 15,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "open_redirect",
+        "phishing_hits": 8,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "typosquat",
+        "phishing_hits": 5,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "brand_in_path",
+        "phishing_hits": 4,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "mixed_script",
+        "phishing_hits": 3,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "idn",
+        "phishing_hits": 2,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "digit_swap_brand",
+        "phishing_hits": 1,
+        "legit_hits": 0,
+        "precision": 1.0
+      }
+    ]
+  },
+  "rules_plus_ml": {
+    "alert_moderate_25": {
+      "threshold": 25,
+      "phishing_caught": 0.7542,
+      "legit_homepages_flagged": 0.0022,
+      "precision": 0.997,
+      "f1": 0.8588,
+      "tp": 3017,
+      "fp": 9,
+      "fn": 983,
+      "tn": 3991
+    },
+    "alert_high_55": {
+      "threshold": 55,
+      "phishing_caught": 0.137,
+      "legit_homepages_flagged": 0.0,
+      "precision": 1.0,
+      "f1": 0.241,
+      "tp": 548,
+      "fp": 0,
+      "fn": 3452,
+      "tn": 4000
+    },
+    "mean_score": {
+      "phishing": 37.7,
+      "legitimate": 0.3
+    },
+    "signals": [
+      {
+        "signal": "ml_very_high",
+        "phishing_hits": 2925,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "no_https",
+        "phishing_hits": 2685,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "tld_high",
+        "phishing_hits": 402,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "tld_mid",
+        "phishing_hits": 327,
+        "legit_hits": 27,
+        "precision": 0.924
+      },
+      {
+        "signal": "ml_mid",
+        "phishing_hits": 265,
+        "legit_hits": 46,
+        "precision": 0.852
+      },
+      {
+        "signal": "deep_subdomains",
+        "phishing_hits": 195,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "lex_long",
+        "phishing_hits": 159,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "http_login",
+        "phishing_hits": 150,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "brand_in_url",
+        "phishing_hits": 93,
+        "legit_hits": 3,
+        "precision": 0.969
+      },
+      {
+        "signal": "dga_like",
+        "phishing_hits": 73,
+        "legit_hits": 5,
+        "precision": 0.936
+      },
+      {
+        "signal": "lex_words",
+        "phishing_hits": 66,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "shortener",
+        "phishing_hits": 63,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "very_long",
+        "phishing_hits": 63,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "ml_high",
+        "phishing_hits": 44,
+        "legit_hits": 6,
+        "precision": 0.88
+      },
+      {
+        "signal": "lex_ip",
+        "phishing_hits": 39,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "many_hyphens",
+        "phishing_hits": 32,
+        "legit_hits": 3,
+        "precision": 0.914
+      },
+      {
+        "signal": "heavy_encoding",
+        "phishing_hits": 17,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "exec_download",
+        "phishing_hits": 17,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "abused_host",
+        "phishing_hits": 15,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "open_redirect",
+        "phishing_hits": 8,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "typosquat",
+        "phishing_hits": 5,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "brand_in_path",
+        "phishing_hits": 4,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "mixed_script",
+        "phishing_hits": 3,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "idn",
+        "phishing_hits": 2,
+        "legit_hits": 0,
+        "precision": 1.0
+      },
+      {
+        "signal": "digit_swap_brand",
+        "phishing_hits": 1,
+        "legit_hits": 0,
+        "precision": 1.0
+      }
+    ]
+  }
+}
